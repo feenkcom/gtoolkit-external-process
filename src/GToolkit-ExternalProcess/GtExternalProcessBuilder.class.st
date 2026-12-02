@@ -388,7 +388,11 @@ GtExternalProcessBuilder >> spawn [
 	"Executes the command as a child process, returning a handle to it.
 	By default, stdin, stdout and stderr are inherited from the parent."
 
-	^ self createNativeCommand spawn
+	^ [ self createNativeCommand spawn ]
+		on: GtExternalProcessFailedToStart
+		do: [ :ex |
+			ex builder: self.
+			ex pass ]
 ]
 
 { #category : #'api - spawning' }
