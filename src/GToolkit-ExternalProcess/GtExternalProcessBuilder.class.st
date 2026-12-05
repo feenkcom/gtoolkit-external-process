@@ -59,18 +59,18 @@ GtExternalProcessBuilder class >> new: aProgram [
 
 { #category : #'api - configuration' }
 GtExternalProcessBuilder >> addAllEnvVariablesFromParentWithoutOverride [
-	"The user may have done an explicit set of a variable via #environmentAt:put: in which case
+	"The user may have done an explicit set of a variable via #env:value: in which case
 	we do not want to override it with the inherit one.
 	This method allows to set all but overriden variables inherit from parent."
 	| existingEnvNames |
 
 	existingEnvNames := Set new.
 	environmentVariablesCommands do: [ :envCommand |
-		envCommand = #set ifTrue:
-			[ existingEnvNames add: envCommand value key ]
-		ifFalse: [ envCommand = #remove ifTrue:
-			[ existingEnvNames remove: envCommand value ifAbsent: [] ]
-		ifFalse: [ envCommand = #clear ifTrue:
+		envCommand key = #set ifTrue:
+			[ existingEnvNames add: envCommand value key asString ]
+		ifFalse: [ envCommand key = #remove ifTrue:
+			[ existingEnvNames remove: envCommand value asString ifAbsent: [] ]
+		ifFalse: [ envCommand key = #clear ifTrue:
 			[ existingEnvNames removeAll ]
 		ifFalse: [ self error: 'Unknown env command' ] ] ] ].
 	Smalltalk os environment asDictionary keysAndValuesDo: [ :key :value |

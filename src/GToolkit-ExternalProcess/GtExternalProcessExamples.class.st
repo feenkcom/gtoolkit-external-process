@@ -44,6 +44,28 @@ GtExternalProcessExamples >> echoHello [
 	^ anStdout
 ]
 
+{ #category : #examples }
+GtExternalProcessExamples >> inheritedEnvironmentKeepsExplicitVariables [
+	"Inheriting the environment of the parent process keeps a variable that was set explicitly before"
+
+	<gtExample>
+	<return: #GtExternalProcessBuilder>
+	| parentEnvironment aName builder commands |
+	parentEnvironment := Smalltalk os environment asDictionary.
+	aName := parentEnvironment keys detect: [ :each | true ] ifNone: [ 'GT_EXAMPLE_VARIABLE' ].
+	builder := GtExternalProcessBuilder new.
+	builder env: aName value: 'explicit'.
+	builder addAllEnvVariablesFromParentWithoutOverride.
+	commands := (builder instVarNamed: #environmentVariablesCommands) select: [ :each | each key = #set ].
+	self
+		assert: ((commands select: [ :each | each value key = aName ]) collect: [ :each | each value value ]) asArray
+		equals: #('explicit').
+	self
+		assert: (commands collect: [ :each | each value key ]) asSet
+		equals: (parentEnvironment keys asSet add: aName; yourself).
+	^ builder
+]
+
 { #category : #'examples - stdio' }
 GtExternalProcessExamples >> inheritedHelloWorld [
 	<gtExample>
