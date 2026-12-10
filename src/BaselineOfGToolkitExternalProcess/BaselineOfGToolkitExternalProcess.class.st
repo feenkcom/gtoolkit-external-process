@@ -16,7 +16,7 @@ BaselineOfGToolkitExternalProcess >> baseline: spec [
 				spec repository: 'github://feenkcom/gtoolkit-boxer:v0.8.64/boxer-bindings' ].
 		spec
 			baseline: 'GToolkitExamplesEngine' with: [
-				spec repository: 'github://feenkcom/gtoolkit-examples:v0.8.159/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-examples:v0.8.160/src' ].
 
 		spec package: 'GToolkit-ExternalProcess' with: [
 			spec requires: #(#GToolkitBoxer #GToolkitExamplesEngine) ].
